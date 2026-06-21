@@ -1,0 +1,39 @@
+{
+    "thresholds": {
+        "port_scan": {
+            "unique_ports": 15,
+            "window_seconds": 10
+        },
+        "syn_flood": {
+            "packet_count": 100,
+            "window_seconds": 5
+        },
+        "icmp_flood": {
+            "packet_count": 50,
+            "window_seconds": 5
+        },
+        "flow_anomaly": {
+            "packet_count": 200,
+            "window_seconds": 10
+        }
+    },
+    "payload_signatures": [
+        "SELECT",
+        "UNION",
+        "DROP TABLE",
+        "../",
+        "/etc/passwd",
+        "cmd.exe",
+        "powershell",
+        "/bin/sh",
+        "wget http",
+        "curl http",
+        "<script>",
+        "eval(",
+        "base64_decode"
+    ],
+    "whitelist": [
+    "127.0.0.1",
+    "192.168.1.1"]
+    
+}
